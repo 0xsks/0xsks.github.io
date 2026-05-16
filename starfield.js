@@ -66,9 +66,15 @@ let sketch = function(p) {
       }
     }
   
+    p.Star = Star;
     p.windowResized = function() {
       p.resizeCanvas(p.windowWidth, p.windowHeight);
     };
   };
   
-  new p5(sketch, 'starfield'); // Create the sketch in the #starfield div
+  if (typeof window !== 'undefined' && typeof window.p5 !== 'undefined') {
+    new p5(sketch, 'starfield');
+  }
+if (typeof module !== 'undefined') {
+  module.exports = { sketch };
+} // Create the sketch in the #starfield div
