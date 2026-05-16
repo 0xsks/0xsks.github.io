@@ -50,14 +50,14 @@ let sketch = function(p) {
         p.fill(this.color);
         p.noStroke();
   
-        let sx = p.map(this.x / this.z, 0, 1, 0, p.width);
-        let sy = p.map(this.y / this.z, 0, 1, 0, p.height);
+        let sx = (this.x / this.z) * p.width;
+        let sy = (this.y / this.z) * p.height;
   
-        let r = p.map(this.z, 0, p.width, 8, 0); // Smaller stars for streak effect
+        let r = 8 - (this.z / p.width) * 8; // Smaller stars for streak effect
         p.ellipse(sx, sy, r, r);
   
-        let px = p.map(this.x / this.pz, 0, 1, 0, p.width);
-        let py = p.map(this.y / this.pz, 0, 1, 0, p.height);
+        let px = (this.x / this.pz) * p.width;
+        let py = (this.y / this.pz) * p.height;
   
         this.pz = this.z;
   
