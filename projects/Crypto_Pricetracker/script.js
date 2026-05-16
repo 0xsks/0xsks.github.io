@@ -33,7 +33,7 @@ async function fetchCryptoData() {
         const data = await response.json();
 
         if (data) {
-            cryptoCards.forEach(async (card) => {
+            cryptoCards.forEach((card) => {
                 const symbol = card.getAttribute('data-crypto-symbol').toLowerCase();
                 const cryptoInfo = card.querySelector('.crypto-info');
                 const cryptoPrice = cryptoInfo.querySelector('.crypto-price');
