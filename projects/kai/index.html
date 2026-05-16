@@ -3622,12 +3622,18 @@
 			//can we find the model that's used? if yes load it, otherwise load the first one
 				if (mdls.length > 0)
 				{
+					const lower_defaultmodels = new Set(defaultmodels.map(m => m.trim().toLowerCase()));
 					for (var i = 0; i < mdls.length; ++i) {
-						for (var j = 0; j < defaultmodels.length; ++j) {
-							if (mdls[i].name.trim().toLowerCase().includes(defaultmodels[j].trim().toLowerCase()) ||
-								defaultmodels[j].trim().toLowerCase().includes(mdls[i].name.trim().toLowerCase())) {
-								selected_models.push(mdls[i]);
+						const lowerName = mdls[i].name.trim().toLowerCase();
+						let matched = false;
+						for (const defaultModel of lower_defaultmodels) {
+							if (lowerName.includes(defaultModel) || defaultModel.includes(lowerName)) {
+								matched = true;
+								break;
 							}
+						}
+						if (matched) {
+							selected_models.push(mdls[i]);
 						}
 					}
 					if (selected_models.length == 0) //no matching models, just assign one
@@ -4402,12 +4408,18 @@
 							//otherwise, switch to the default list
 							if(selected_models.length==0)
 							{
+								const lower_defaultmodels = new Set(defaultmodels.map(m => m.trim().toLowerCase()));
 								for (var i = 0; i < mdls.length; ++i) {
-									for (var j = 0; j < defaultmodels.length; ++j) {
-										if (mdls[i].name.trim().toLowerCase().includes(defaultmodels[j].trim().toLowerCase()) ||
-											defaultmodels[j].trim().toLowerCase().includes(mdls[i].name.trim().toLowerCase())) {
-											selected_models.push(mdls[i]);
+									const lowerName = mdls[i].name.trim().toLowerCase();
+									let matched = false;
+									for (const defaultModel of lower_defaultmodels) {
+										if (lowerName.includes(defaultModel) || defaultModel.includes(lowerName)) {
+											matched = true;
+											break;
 										}
+									}
+									if (matched) {
+										selected_models.push(mdls[i]);
 									}
 								}
 							}
@@ -5528,17 +5540,57 @@
 					{
 						let nsfwmodels = ["erebus","shinen","horni","litv2","lit-6b","spicyboros","mlewd","mxlewd"];
 						selected_models = [];
+						const lower_prefmodel1 = new Set(temp_scenario.prefmodel1.map(m => m.trim().toLowerCase()));
 						for (var i = 0; i < mdls.length; ++i) {
-							for (var j = 0; j < temp_scenario.prefmodel1.length; ++j) {
-								if (mdls[i].name.trim().toLowerCase().includes(temp_scenario.prefmodel1[j].trim().toLowerCase()) ||
-									temp_scenario.prefmodel1[j].trim().toLowerCase().includes(mdls[i].name.trim().toLowerCase())) {
+							const lowerName = mdls[i].name.trim().toLowerCase();
+							let matched = false;
+							for (const prefModel of lower_prefmodel1) {
+								if (lowerName.includes(prefModel) || prefModel.includes(lowerName)) {
+									matched = true;
+									break;
+								}
+							}
+							if (matched) {
+								let allow = true;
+								if (!scenarioallownsfw)
+								{
+									for(var k=0;k<nsfwmodels.length;++k)
+									{
+										if(lowerName.includes(nsfwmodels[k]))
+										{
+											allow = false;
+											break;
+										}
+									}
+								}
+								if(allow)
+								{
+									selected_models.push(mdls[i]);
+								}
+							}
+						}
 
+
+						if (selected_models.length == 0) //no selected model, secondary options
+						{
+							const lower_prefmodel2 = new Set(temp_scenario.prefmodel2.map(m => m.trim().toLowerCase()));
+							for (var i = 0; i < mdls.length; ++i)
+							{
+								const lowerName = mdls[i].name.trim().toLowerCase();
+								let matched = false;
+								for (const prefModel of lower_prefmodel2) {
+									if (lowerName.includes(prefModel) || prefModel.includes(lowerName)) {
+										matched = true;
+										break;
+									}
+								}
+								if (matched) {
 									let allow = true;
 									if (!scenarioallownsfw)
 									{
 										for(var k=0;k<nsfwmodels.length;++k)
 										{
-											if(mdls[i].name.trim().toLowerCase().includes(nsfwmodels[k]))
+											if(lowerName.includes(nsfwmodels[k]))
 											{
 												allow = false;
 												break;
@@ -5548,35 +5600,6 @@
 									if(allow)
 									{
 										selected_models.push(mdls[i]);
-									}
-								}
-							}
-						}
-
-
-						if (selected_models.length == 0) //no selected model, secondary options
-						{
-							for (var i = 0; i < mdls.length; ++i)
-							{
-								for (var j = 0; j < temp_scenario.prefmodel2.length; ++j) {
-									if (mdls[i].name.trim().toLowerCase().includes(temp_scenario.prefmodel2[j].trim().toLowerCase()) ||
-										temp_scenario.prefmodel2[j].trim().toLowerCase().includes(mdls[i].name.trim().toLowerCase())) {
-										let allow = true;
-										if (!scenarioallownsfw)
-										{
-											for(var k=0;k<nsfwmodels.length;++k)
-											{
-												if(mdls[i].name.trim().toLowerCase().includes(nsfwmodels[k]))
-												{
-													allow = false;
-													break;
-												}
-											}
-										}
-										if(allow)
-										{
-											selected_models.push(mdls[i]);
-										}
 									}
 								}
 							}
