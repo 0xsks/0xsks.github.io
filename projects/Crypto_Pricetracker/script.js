@@ -8,7 +8,6 @@ const cryptoSummary = document.getElementById('crypto-summary');
 const chartContainer = document.getElementById('crypto-chart-container');
 const apiUrl = 'https://api.coingecko.com/api/v3/simple/price?ids=' + cryptoSymbols.join(',') + '&vs_currencies=usd';
 
-let activeSymbol = null; // Track the currently active symbol for the chart
 // Function to fetch live crypto summary
 async function fetchAndDisplayDescription(symbol) {
     const response = await fetch(`https://api.coingecko.com/api/v3/coins/${symbol}`);
