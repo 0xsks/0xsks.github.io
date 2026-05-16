@@ -10179,6 +10179,12 @@
 						splittertoken = "\n\n";
 					}
 					let splitmergedstory = fullmergedstory.split(splittertoken);
+
+					if (newestChunk !== "" && splitmergedstory.length > 1 && splitmergedstory[splitmergedstory.length - 1] === "") {
+						splitmergedstory.pop();
+						newestChunk = splittertoken + newestChunk;
+					}
+
 					for (var i = 0; i < splitmergedstory.length; ++i) {
 						if (i != 0) {
 							gametext_arr.push(splittertoken + splitmergedstory[i]);
@@ -10189,12 +10195,7 @@
 				}
 				if(newestChunk!="")
 				{
-					//little hack to merge a row with only a newline into the last chunk
-					if (gametext_arr.length > 0 && gametext_arr[gametext_arr.length - 1] == "\n") {
-						gametext_arr[gametext_arr.length - 1] += newestChunk;
-					} else {
-						gametext_arr.push(newestChunk);
-					}
+					gametext_arr.push(newestChunk);
 				}
 
 				render_gametext();
