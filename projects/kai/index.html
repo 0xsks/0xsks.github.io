@@ -9714,7 +9714,6 @@
 
 	function poll_image_db() {
 		//every time this runs, we loop through our image cache for unfinished images and poll for a response
-		//console.log("polling for pending images: " + JSON.stringify(image_db));
 		let imagecount = Object.keys(image_db).length;
 		if (!imagecount) return;
 
