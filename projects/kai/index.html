@@ -3451,9 +3451,15 @@
 		//polyfill for forEach
 		if (window.NodeList && !NodeList.prototype.forEach) {
 			NodeList.prototype.forEach = function (callback, thisArg) {
-				thisArg = thisArg || window;
-				for (var i = 0; i < this.length; i++) {
-					callback.call(thisArg, this[i], i, this);
+				var len = this.length;
+				if (thisArg !== undefined) {
+					for (var i = 0; i < len; i++) {
+						callback.call(thisArg, this[i], i, this);
+					}
+				} else {
+					for (var i = 0; i < len; i++) {
+						callback(this[i], i, this);
+					}
 				}
 			};
 		}
