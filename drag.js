@@ -5,6 +5,8 @@ var moveIcons = document.querySelectorAll('.move-icon');
 var draggedCard = null;
 var placeholderCard = null;
 var initialMousePos = { x: 0, y: 0 };
+var currentMousePos = { x: 0, y: 0 };
+var animationFrameId = null;
 
 // Add event listeners for each move icon
 for (var i = 0; i < moveIcons.length; i++) {
@@ -36,13 +38,30 @@ document.addEventListener('mouseup', function(e) {
     draggedCard = null;
     // Do not remove the placeholder card
     placeholderCard = null;
+
+    if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
   }
 });
+
+function updateCardPosition() {
+  if (draggedCard) {
+    draggedCard.style.left = currentMousePos.x - initialMousePos.x + 'px';
+    draggedCard.style.top = currentMousePos.y - initialMousePos.y + 'px';
+  }
+  animationFrameId = null;
+}
 
 // Update the position of the dragged card to follow the cursor
 document.addEventListener('mousemove', function(e) {
   if (draggedCard) {
-    draggedCard.style.left = e.clientX - initialMousePos.x + 'px';
-    draggedCard.style.top = e.clientY - initialMousePos.y + 'px';
+    currentMousePos.x = e.clientX;
+    currentMousePos.y = e.clientY;
+
+    if (!animationFrameId) {
+      animationFrameId = requestAnimationFrame(updateCardPosition);
+    }
   }
 });
