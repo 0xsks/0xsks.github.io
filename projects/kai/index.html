@@ -10499,10 +10499,13 @@
 				fulltxt = replaceAll(fulltxt, instructendplaceholder.trim(), `%SclStg%`+instructendplaceholder.trim()+`%SpnEtg%`);
 			}
 
-			//this is a hacky fix to handle instruct tags that use arrow brackets only
-			fulltxt = replaceAll(fulltxt, `%SpnStg%`, `<span class=\"txtchunk\">`);
-			fulltxt = replaceAll(fulltxt, `%SclStg%`,`<span class=\"color_gray\">`);
-			fulltxt = replaceAll(fulltxt, `%SpnEtg%`, `</span>`);
+			// Replace instruct tags placeholders with actual HTML span elements
+			const replaceMap = {
+				"%SpnStg%": "<span class=\"txtchunk\">",
+				"%SclStg%": "<span class=\"color_gray\">",
+				"%SpnEtg%": "</span>"
+			};
+			fulltxt = fulltxt.replace(/%(SpnStg|SclStg|SpnEtg)%/g, match => replaceMap[match]);
 
 			if(localsettings.opmode==3)
 			{
