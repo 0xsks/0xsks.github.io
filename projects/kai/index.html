@@ -3713,16 +3713,34 @@
 				let elem = document.getElementById("gametext")
 				let selection = window.getSelection();
 				let fullySelected = (elem.innerText!="" && selection.toString() === elem.innerText);
-				if(fullySelected || elem.innerText.trim()=="")
-				{
-					document.execCommand('selectAll', false, null);
-  					document.execCommand('insertText', false, "");
+
+				if(fullySelected || elem.innerText.trim()=="") {
 					elem.innerHTML = "";
 				}
 
 				text = escapeHtml(text);
 				text = text.replace(/\r?\n/g, '<br>');
-				document.execCommand("insertHTML", false, text);
+
+				if (!selection.rangeCount) return;
+				selection.deleteFromDocument();
+				let range = selection.getRangeAt(0);
+				let tempDiv = document.createElement("div");
+				tempDiv.innerHTML = text;
+
+				let frag = document.createDocumentFragment();
+				let node, lastNode;
+				while ( (node = tempDiv.firstChild) ) {
+					lastNode = frag.appendChild(node);
+				}
+				range.insertNode(frag);
+
+				if (lastNode) {
+					range = range.cloneRange();
+					range.setStartAfter(lastNode);
+					range.collapse(true);
+					selection.removeAllRanges();
+					selection.addRange(range);
+				}
 			});
 		}
 	}
