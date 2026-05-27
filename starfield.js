@@ -1,8 +1,6 @@
 let sketch = function(p) {
     let stars = [];
     let speed;
-    let camX = 0;
-    let camY = 0;
   
     p.setup = function() {
       p.createCanvas(p.windowWidth, p.windowHeight, p.WEBGL);
