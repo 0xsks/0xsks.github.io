@@ -3691,7 +3691,7 @@
 		//setup customization UI functionality
 		initializeInstructUIFunctionality();
 
-		//fix for iphone zooming
+		//prevent iPhone from zooming in on inputs
 		if(navigator.userAgent.indexOf('iPhone') > -1 )
 		{
 			document.querySelector('meta[name="viewport"]')
