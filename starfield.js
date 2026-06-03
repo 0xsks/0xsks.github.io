@@ -71,4 +71,8 @@ let sketch = function(p) {
     };
   };
   
-  new p5(sketch, 'starfield'); // Create the sketch in the #starfield div
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = sketch;
+  } else if (typeof p5 !== 'undefined') {
+    new p5(sketch, 'starfield'); // Create the sketch in the #starfield div
+  }
