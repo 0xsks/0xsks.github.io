@@ -9437,7 +9437,6 @@
 				generate_dalle_image(genimg_payload,(outputimg)=>{
 					if(outputimg)
 					{
-						//console.log(outputimg);
 						let origImg = "data:image/jpeg;base64," + outputimg;
 						compressImage(origImg, (newDataUri) => {
 							image_db[imgid].done = true;
