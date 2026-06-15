@@ -10720,11 +10720,10 @@
 		var othernamesregex = new RegExp("(?!" + localsettings.chatname + ").+?\: ", "gi");
 
 		//a quick fix that adds a newline if there's none before opponent chat and a picture
-		var othernamesregexreplace = new RegExp("\\|[d|p]\\|>(?!" + localsettings.chatname + ").+?\\: ", "gi");
+		var othernamesregexreplace = new RegExp("(\\[<\\|[dp]\\|.+?\\|[dp]\\|>\\])(?!" + localsettings.chatname + ")(.+?\\: )", "gi");
 
-		input = input.replace(othernamesregexreplace, function (m) {
-			let rep = m.substring(0,4) + "\n" + m.substring(4);
-			return rep;
+		input = input.replace(othernamesregexreplace, function (match, tag, name) {
+			return tag + "\n" + name;
 		});
 
 
